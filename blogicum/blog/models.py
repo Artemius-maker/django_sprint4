@@ -29,7 +29,7 @@ class Location(BaseModel):
     class Meta:
         verbose_name = "местоположение"
         verbose_name_plural = "Местоположения"
-        ordering = ['title']
+        ordering = ['name']
 
     def __str__(self):
         return self.name
@@ -44,7 +44,7 @@ class Post(BaseModel):
                                     + "отложенные публикации.")
     author = models.ForeignKey(
         User, on_delete=models.CASCADE, verbose_name="Автор публикации",
-        related_name='author')
+        related_name='author_post')
     location = models.ForeignKey(
         Location, on_delete=models.SET_NULL,
         null=True, blank=True, verbose_name="Местоположение",
@@ -74,7 +74,7 @@ class Comment(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name='author')
+        User, on_delete=models.CASCADE, related_name='author_comment')
 
     class Meta:
         verbose_name = "комментарий"

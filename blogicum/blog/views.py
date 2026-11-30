@@ -7,7 +7,6 @@ from core.views import count_comments, page_paginator, is_published
 
 
 class HomepageView(ListView):
-    page_paginator()
     model = Post
     template_name = 'blog/index.html'
     paginate_by = 10
@@ -17,10 +16,10 @@ class HomepageView(ListView):
                                            select_related('category')))
 
 
-def post_detail(request, pk):
+def post_detail(request, post_id):
     template_name = 'blog/detail.html'
     post = get_object_or_404(is_published(Post.objects.select_related(
-        'category'), request.user.username, True).filter(pk=pk))
+        'category'), request.user.username, True).filter(pk=post_id))
     comments = Comment.objects.filter(post=post)
     form = CommentForm()
     context = {'post': post, 'form': form, 'comments': comments}
@@ -52,10 +51,10 @@ def profile(request, username):
 
 
 @login_required
-def delete_post(request, pk):
-    instance = get_object_or_404(Post, pk=pk)
+def delete_post(request, post_id):
+    instance = get_object_or_404(Post, pk=post_id)
     if request.user != instance.author:
-        return redirect('blog:post_detail', pk=pk)
+        return redirect('blog:post_detail', pk=post_id)
     # В форму передаём только объект модели;
     # передавать в форму параметры запроса не нужно.
     form = PostForm(instance=instance)
